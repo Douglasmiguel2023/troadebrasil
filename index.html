@@ -84,7 +84,7 @@
   .loader-word.on{ opacity:1; filter:blur(0); }
   .loader-word.brand{ font-size:clamp(29px,8.2vw,44px); letter-spacing:.10em; color:#FFB37E; }
   .loader-skip{
-    position:absolute; z-index:3; right:18px;
+    position:absolute; z-index:3; left:50%; transform:translateX(-50%);
     bottom:calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
     font-family:var(--sans); font-size:13px; letter-spacing:.14em;
     color:var(--creme); background:rgba(255,255,255,.16);
@@ -94,7 +94,7 @@
     box-shadow:0 4px 20px rgba(53,70,95,.25);
     transition:background .25s ease, transform .25s ease;
   }
-  .loader-skip:active{ background:rgba(255,255,255,.28); transform:scale(.97); }
+  .loader-skip:active{ background:rgba(255,255,255,.28); transform:translateX(-50%) scale(.97); }
 
   /* ---------- transição suave: página surge com blur leve que vira nitidez ---------- */
   .page.reveal{ filter:blur(12px); opacity:0; transition:filter .9s ease, opacity .9s ease; will-change:filter, opacity; }
