@@ -83,15 +83,6 @@
   }
   .loader-word.on{ opacity:1; filter:blur(0); }
   .loader-word.brand{ font-size:clamp(29px,8.2vw,44px); letter-spacing:.10em; color:#FFB37E; }
-  #skipBtn{
-    position:absolute; z-index:3; left:50%; bottom:16vh; transform:translateX(-50%);
-    display:inline-flex; align-items:center; gap:8px;
-    padding:12px 30px; border-radius:99px; border:1px solid rgba(255,249,242,.55);
-    background:rgba(53,70,95,.45); color:var(--creme); cursor:pointer;
-    font-family:var(--sans); font-size:14px; font-weight:600; letter-spacing:.22em; text-transform:uppercase;
-    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-  }
-  #skipBtn:active{ transform:translateX(-50%) scale(.97); }
 
   /* ---------- transição suave: página surge com blur leve que vira nitidez ---------- */
   .page.reveal{ filter:blur(12px); opacity:0; transition:filter .9s ease, opacity .9s ease; will-change:filter, opacity; }
@@ -270,7 +261,6 @@
     <div class="loader-word">Fabricação Própria</div>
     <div class="loader-word brand">Troade Brasil</div>
   </div>
-  <button id="skipBtn" type="button">Pular</button>
 </div>
 
 <canvas id="particles" aria-hidden="true"></canvas>
@@ -410,7 +400,6 @@ var first = [];
     wordTimers.push(setTimeout(closeLoader, 6600)); /* trava de segurança */
   }
   video.addEventListener("ended", function(){ setTimeout(closeLoader, 600); });
-  document.getElementById("skipBtn").addEventListener("click", closeLoader);
 
   /* ---------- leque ---------- */
   var stage = document.getElementById("fanStage");
